@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import {
   Box,
-  Grid,
+  Grid2,
   Typography,
   Tabs,
   Tab,
@@ -106,9 +106,9 @@ export default function TaskDetailPage() {
         </Box>
       ) : task ? (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
-          <Grid container spacing={2}>
+          <Grid2 container spacing={2}>
             {/* Left: main content */}
-            <Grid item xs={12} md={8}>
+            <Grid2 size={{ xs: 12, md: 8 }}>
               {/* Task header card */}
               <GlassCard sx={{ p: 2.5, mb: 2 }}>
                 <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'center', mb: 1.5, flexWrap: 'wrap' }}>
@@ -199,10 +199,10 @@ export default function TaskDetailPage() {
                   </motion.div>
                 )}
               </GlassCard>
-            </Grid>
+            </Grid2>
 
             {/* Right: sidebar metadata */}
-            <Grid item xs={12} md={4}>
+            <Grid2 item xs={12} md={4}>
               <GlassCard sx={{ p: 2, mb: 2 }}>
                 <Typography variant="caption" color="text.secondary" fontWeight={600} textTransform="uppercase" letterSpacing="0.06em" sx={{ display: 'block', mb: 1.5 }}>
                   Details
@@ -320,8 +320,8 @@ export default function TaskDetailPage() {
                   })}
                 </GlassCard>
               )}
-            </Grid>
-          </Grid>
+            </Grid2>
+          </Grid2>
         </motion.div>
       ) : (
         <Typography variant="body2" color="text.secondary">Task not found</Typography>
