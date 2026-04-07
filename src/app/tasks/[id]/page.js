@@ -253,30 +253,48 @@ export default function TaskDetailPage() {
                     <Box
                       key={agent._id}
                       sx={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 1,
                         py: 0.875,
                         borderBottom: '1px solid',
                         borderColor: 'divider',
                         '&:last-child': { borderBottom: 'none' },
                       }}
                     >
-                      <Box
-                        sx={{
-                          width: 6,
-                          height: 6,
-                          borderRadius: '50%',
-                          backgroundColor: agent.status === 'running' ? '#f59e0b' : '#334155',
-                          flexShrink: 0,
-                        }}
-                      />
-                      <Typography variant="caption" color="text.primary" fontWeight={500} flex={1} noWrap>
-                        {agent.name}
-                      </Typography>
-                      <Typography variant="caption" color="text.secondary" sx={{ textTransform: 'capitalize' }}>
-                        {agent.status}
-                      </Typography>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                        <Box
+                          sx={{
+                            width: 6,
+                            height: 6,
+                            borderRadius: '50%',
+                            backgroundColor: agent.status === 'running' ? '#f59e0b' : '#334155',
+                            flexShrink: 0,
+                          }}
+                        />
+                        <Typography variant="caption" color="text.primary" fontWeight={500} flex={1} noWrap>
+                          {agent.name}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary" sx={{ textTransform: 'capitalize' }}>
+                          {agent.status}
+                        </Typography>
+                      </Box>
+                      {agent.capabilities?.length > 0 && (
+                        <Box sx={{ mt: 0.5, ml: 1.75, display: 'flex', gap: 0.5, flexWrap: 'wrap' }}>
+                          {agent.capabilities.map((cap) => (
+                            <Chip
+                              key={cap}
+                              label={cap}
+                              size="small"
+                              sx={{
+                                fontSize: '0.5625rem',
+                                height: 16,
+                                color: '#8b5cf6',
+                                backgroundColor: alpha('#8b5cf6', 0.08),
+                                border: `1px solid ${alpha('#8b5cf6', 0.15)}`,
+                                '& .MuiChip-label': { px: 0.625 },
+                              }}
+                            />
+                          ))}
+                        </Box>
+                      )}
                     </Box>
                   ))
                 )}

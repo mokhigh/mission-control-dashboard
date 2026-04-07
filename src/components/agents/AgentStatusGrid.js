@@ -112,6 +112,41 @@ export default function AgentStatusGrid({ agents, projects = [] }) {
                         }}
                       />
                     </Box>
+                    {agent.capabilities?.length > 0 && (
+                      <Box sx={{ mt: 0.75, display: 'flex', gap: 0.5, flexWrap: 'wrap' }}>
+                        {agent.capabilities.slice(0, 3).map((cap) => (
+                          <Chip
+                            key={cap}
+                            label={cap}
+                            size="small"
+                            sx={{
+                              fontSize: '0.5625rem',
+                              height: 16,
+                              color: alpha(typeColor, 0.85),
+                              backgroundColor: alpha(typeColor, 0.06),
+                              border: `1px solid ${alpha(typeColor, 0.12)}`,
+                              '& .MuiChip-label': { px: 0.625 },
+                            }}
+                          />
+                        ))}
+                        {agent.capabilities.length > 3 && (
+                          <Tooltip title={agent.capabilities.slice(3).join(', ')}>
+                            <Chip
+                              label={`+${agent.capabilities.length - 3}`}
+                              size="small"
+                              sx={{
+                                fontSize: '0.5625rem',
+                                height: 16,
+                                color: '#64748b',
+                                backgroundColor: alpha('#64748b', 0.06),
+                                border: `1px solid ${alpha('#64748b', 0.12)}`,
+                                '& .MuiChip-label': { px: 0.625 },
+                              }}
+                            />
+                          </Tooltip>
+                        )}
+                      </Box>
+                    )}
                   </Box>
                 </Box>
                 <Box
