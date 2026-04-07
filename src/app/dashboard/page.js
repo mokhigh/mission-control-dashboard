@@ -24,6 +24,43 @@ import { BarChart } from '@mui/x-charts/BarChart';
 import { LineChart } from '@mui/x-charts/LineChart';
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const CHART_COLORS = ['#6366f1', '#22d3ee', '#10b981', '#f59e0b', '#8b5cf6', '#ef4444'];
+
+function computeWeeklyVolume(tasks, projects) {
+  const now = new Date();
+  const monday = new Date(now);
+  monday.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+  monday.setHours(0, 0, 0, 0);
+
+  const dayStarts = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(monday);
+    d.setDate(monday.getDate() + i);
+    return d;
+  });
+
+  const projectMap = Object.fromEntries(projects.map((p) => [String(p._id), p.name]));
+  const counts = {};
+
+  for (const task of tasks) {
+    const created = new Date(task.createdAt);
+    const dayIndex = dayStarts.findIndex((start, i) => {
+      const next = i < 6 ? dayStarts[i + 1] : new Date(start.getTime() + 86400000);
+      return created >= start && created < next;
+    });
+    if (dayIndex === -1) continue;
+    const pid = String(task.projectId?._id ?? task.projectId);
+    if (!counts[pid]) counts[pid] = [0, 0, 0, 0, 0, 0, 0];
+    counts[pid][dayIndex]++;
+  }
+
+  return Object.entries(counts)
+    .filter(([pid]) => projectMap[pid])
+    .map(([pid, data], i) => ({
+      data,
+      label: projectMap[pid],
+      color: CHART_COLORS[i % CHART_COLORS.length],
+    }));
+}
 
 export default function DashboardPage() {
   const [metrics, setMetrics] = useState(null);
@@ -108,34 +145,29 @@ export default function DashboardPage() {
             <Typography variant="body2" fontWeight={600} color="text.primary" sx={{ mb: 2 }}>
               Weekly Task Volume
             </Typography>
-            <BarChart
-              height={200}
-              xAxis={[{ data: DAYS, scaleType: 'band' }]}
-              series={[
-                {
-                  data: [4, 6, 8, 5, 7, 9, 3],
-                  label: 'AutoFlow',
-                  color: '#6366f1',
-                },
-                {
-                  data: [2, 3, 1, 4, 2, 3, 2],
-                  label: 'Mission Control API',
-                  color: '#22d3ee',
-                },
-                {
-                  data: [5, 8, 7, 4, 6, 8, 6],
-                  label: 'Commerce Suite',
-                  color: '#10b981',
-                },
-              ]}
-              sx={{
-                '& .MuiChartsAxis-tick': { stroke: '#1e1e2e' },
-                '& .MuiChartsAxis-line': { stroke: '#1e1e2e' },
-                '& .MuiChartsAxis-tickLabel': { fill: '#475569', fontSize: 11 },
-                '& .MuiChartsLegend-label': { fill: '#64748b', fontSize: 11 },
-              }}
-              slotProps={{ legend: { position: { vertical: 'top', horizontal: 'right' } } }}
-            />
+            {loading ? (
+              <Skeleton variant="rectangular" height={200} sx={{ borderRadius: 1 }} animation="wave" />
+            ) : (() => {
+              const series = computeWeeklyVolume(tasks, projects);
+              return series.length > 0 ? (
+                <BarChart
+                  height={200}
+                  xAxis={[{ data: DAYS, scaleType: 'band' }]}
+                  series={series}
+                  sx={{
+                    '& .MuiChartsAxis-tick': { stroke: '#1e1e2e' },
+                    '& .MuiChartsAxis-line': { stroke: '#1e1e2e' },
+                    '& .MuiChartsAxis-tickLabel': { fill: '#475569', fontSize: 11 },
+                    '& .MuiChartsLegend-label': { fill: '#64748b', fontSize: 11 },
+                  }}
+                  slotProps={{ legend: { position: { vertical: 'top', horizontal: 'right' } } }}
+                />
+              ) : (
+                <Box sx={{ height: 200, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Typography variant="caption" color="text.secondary">No tasks this week</Typography>
+                </Box>
+              );
+            })()}
           </GlassCard>
         </Grid>
 

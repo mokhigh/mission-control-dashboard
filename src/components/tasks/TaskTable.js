@@ -21,6 +21,8 @@ import {
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import { useRouter } from 'next/navigation';
 import { motion } from 'motion/react';
+
+const MotionTableRow = motion.create(TableRow);
 import StatusChip from '@/components/ui/StatusChip';
 import PriorityChip from '@/components/ui/PriorityChip';
 import GlassCard from '@/components/ui/GlassCard';
@@ -126,14 +128,13 @@ export default function TaskTable({ tasks, loading, projectId: filterProjectId, 
                   </TableRow>
                 ))
               : filtered.map((task, idx) => (
-                  <motion.tr
+                  <MotionTableRow
                     key={task._id}
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: idx * 0.04, duration: 0.25 }}
                     onClick={() => router.push(`/tasks/${task._id}`)}
                     style={{ cursor: 'pointer' }}
-                    component={TableRow}
                     hover
                   >
                     <TableCell>
@@ -168,7 +169,7 @@ export default function TaskTable({ tasks, loading, projectId: filterProjectId, 
                         {formatRelative(task.updatedAt)}
                       </Typography>
                     </TableCell>
-                  </motion.tr>
+                  </MotionTableRow>
                 ))}
             {!loading && filtered.length === 0 && (
               <TableRow>
