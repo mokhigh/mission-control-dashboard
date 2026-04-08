@@ -137,6 +137,30 @@ export default function ApprovalPanel({ deployment, onUpdate }) {
           </Box>
         </Box>
 
+        {/* Per-repo results */}
+        {deployment.repoResults?.length > 0 && (
+          <Box sx={{ mb: 1.5, pl: 0.25 }}>
+            {deployment.repoResults.map((rr) => (
+              <Box key={rr.repoName} sx={{ display: 'flex', alignItems: 'center', gap: 1, py: 0.5 }}>
+                <Box sx={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#6366f1', flexShrink: 0 }} />
+                <Typography variant="caption" color="text.primary" fontWeight={500} fontFamily="monospace">
+                  {rr.repoName}
+                </Typography>
+                {rr.branch && (
+                  <Typography variant="caption" color="text.secondary" fontFamily="monospace">
+                    {rr.branch}
+                  </Typography>
+                )}
+                {rr.commitHash && (
+                  <Typography variant="caption" color="text.secondary" fontFamily="monospace">
+                    {rr.commitHash.slice(0, 8)}
+                  </Typography>
+                )}
+              </Box>
+            ))}
+          </Box>
+        )}
+
         {deployment.diffSummary && (
           <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1.5, pl: 0.25 }}>
             {deployment.diffSummary}

@@ -241,6 +241,77 @@ export default function TaskDetailPage() {
                 ))}
               </GlassCard>
 
+              {/* Target repos */}
+              {task.targetRepos?.length > 0 && (
+                <GlassCard sx={{ p: 2, mb: 2 }}>
+                  <Typography variant="caption" color="text.secondary" fontWeight={600} textTransform="uppercase" letterSpacing="0.06em" sx={{ display: 'block', mb: 1.5 }}>
+                    Target Repositories
+                  </Typography>
+                  <Box sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap' }}>
+                    {task.targetRepos.map((name) => (
+                      <Chip
+                        key={name}
+                        label={name}
+                        size="small"
+                        sx={{
+                          fontSize: '0.625rem',
+                          height: 20,
+                          color: '#6366f1',
+                          backgroundColor: alpha('#6366f1', 0.08),
+                          border: `1px solid ${alpha('#6366f1', 0.15)}`,
+                          fontFamily: 'monospace',
+                          '& .MuiChip-label': { px: 0.75 },
+                        }}
+                      />
+                    ))}
+                  </Box>
+                </GlassCard>
+              )}
+
+              {/* Per-repo deployment results */}
+              {deployments.some((d) => d.repoResults?.length > 0) && (
+                <GlassCard sx={{ p: 2, mb: 2 }}>
+                  <Typography variant="caption" color="text.secondary" fontWeight={600} textTransform="uppercase" letterSpacing="0.06em" sx={{ display: 'block', mb: 1.5 }}>
+                    Repo Deployment Results
+                  </Typography>
+                  {deployments
+                    .filter((d) => d.repoResults?.length > 0)
+                    .flatMap((d) => d.repoResults)
+                    .map((rr) => (
+                      <Box
+                        key={rr.repoName}
+                        sx={{
+                          py: 0.875,
+                          borderBottom: '1px solid',
+                          borderColor: 'divider',
+                          '&:last-child': { borderBottom: 'none' },
+                        }}
+                      >
+                        <Typography variant="caption" color="text.primary" fontWeight={500} fontFamily="monospace">
+                          {rr.repoName}
+                        </Typography>
+                        <Box sx={{ display: 'flex', gap: 1, mt: 0.25 }}>
+                          {rr.branch && (
+                            <Typography variant="caption" color="text.secondary" fontFamily="monospace">
+                              {rr.branch}
+                            </Typography>
+                          )}
+                          {rr.commitHash && (
+                            <Typography variant="caption" color="text.secondary" fontFamily="monospace">
+                              {rr.commitHash.slice(0, 8)}
+                            </Typography>
+                          )}
+                        </Box>
+                        {rr.diffSummary && (
+                          <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.25 }}>
+                            {rr.diffSummary}
+                          </Typography>
+                        )}
+                      </Box>
+                    ))}
+                </GlassCard>
+              )}
+
               {/* Assigned agents */}
               <GlassCard sx={{ p: 2, mb: 2 }}>
                 <Typography variant="caption" color="text.secondary" fontWeight={600} textTransform="uppercase" letterSpacing="0.06em" sx={{ display: 'block', mb: 1.5 }}>
