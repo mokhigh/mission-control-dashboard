@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import {
   Box,
-  Grid,
+  Grid2,
   Typography,
   Select,
   MenuItem,
@@ -53,14 +53,14 @@ export default function AgentsPage() {
   return (
     <AppShell title="Agents" subtitle={`${agents.length} total`}>
       {/* Summary row */}
-      <Grid container spacing={1.5} sx={{ mb: 3 }}>
+      <Grid2 container spacing={1.5} sx={{ mb: 3 }}>
         {[
           { label: 'Total', value: agents.length, color: '#6366f1' },
           { label: 'Running', value: running.length, color: '#f59e0b' },
           { label: 'Idle', value: idle.length, color: '#475569' },
           { label: 'Failed', value: failed.length, color: '#ef4444' },
         ].map((s, i) => (
-          <Grid item xs={6} sm={3} key={s.label}>
+          <Grid2 size={{ xs: 6, sm: 3 }} key={s.label}>
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -75,9 +75,9 @@ export default function AgentsPage() {
                 </Typography>
               </GlassCard>
             </motion.div>
-          </Grid>
+          </Grid2>
         ))}
-      </Grid>
+      </Grid2>
 
       {/* Filters */}
       <Box sx={{ display: 'flex', gap: 1.5, mb: 2.5, flexWrap: 'wrap' }}>

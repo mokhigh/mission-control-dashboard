@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import AppShell from '@/components/layout/AppShell';
 import TaskTable from '@/components/tasks/TaskTable';
 import { fetchTasks, fetchProjects } from '@/services/api';
+import { useSSE } from '@/hooks/useSSE';
 
 export default function TasksPage() {
   const [tasks, setTasks] = useState([]);
@@ -15,12 +16,15 @@ export default function TasksPage() {
       setProjects(p);
       setLoading(false);
     });
-
-    const interval = setInterval(() => {
-      fetchTasks().then(setTasks);
-    }, 8000);
-    return () => clearInterval(interval);
   }, []);
+
+  useSSE({
+    'task.created': (task) => setTasks((prev) => [task, ...prev]),
+    'task.updated': (task) =>
+      setTasks((prev) =>
+        prev.map((t) => String(t._id) === String(task._id) ? { ...t, ...task } : t)
+      ),
+  });
 
   return (
     <AppShell title="Tasks" subtitle={`${tasks.length} total`}>

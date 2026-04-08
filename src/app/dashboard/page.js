@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import {
   Box,
-  Grid,
+  Grid2,
   Typography,
   alpha,
   Skeleton,
@@ -20,6 +20,7 @@ import TaskTable from '@/components/tasks/TaskTable';
 import AgentStatusGrid from '@/components/agents/AgentStatusGrid';
 import GlassCard from '@/components/ui/GlassCard';
 import { fetchMetrics, fetchTasks, fetchAgents, fetchProjects } from '@/services/api';
+import { useSSE } from '@/hooks/useSSE';
 import { BarChart } from '@mui/x-charts/BarChart';
 import { LineChart } from '@mui/x-charts/LineChart';
 
@@ -81,13 +82,27 @@ export default function DashboardPage() {
     );
   }, []);
 
+  useSSE({
+    'task.created': (task) => {
+      setTasks((prev) => [task, ...prev]);
+      setMetrics((prev) => prev ? { ...prev, totalTasks: (prev.totalTasks ?? 0) + 1 } : prev);
+    },
+    'task.updated': (task) => {
+      setTasks((prev) =>
+        prev.map((t) => String(t._id) === String(task._id) ? { ...t, ...task } : t)
+      );
+    },
+    'deployment.created': () => fetchMetrics().then(setMetrics),
+    'deployment.updated': () => fetchMetrics().then(setMetrics),
+  });
+
   const runningAgents = agents.filter((a) => a.status === 'running');
   const recentTasks = tasks.slice(0, 6);
 
   return (
     <AppShell title="Dashboard" subtitle="Global overview">
       {/* Metric cards */}
-      <Grid container spacing={1.5} sx={{ mb: 3 }}>
+      <Grid2 container spacing={1.5} sx={{ mb: 3 }}>
         {[
           {
             label: 'Total Tasks',
@@ -132,15 +147,15 @@ export default function DashboardPage() {
             color: '#64748b',
           },
         ].map((card, i) => (
-          <Grid item xs={6} sm={4} md={2} key={card.label}>
+          <Grid2 size={{ xs: 6, sm: 4, md: 2 }} key={card.label}>
             <MetricCard {...card} />
-          </Grid>
+          </Grid2>
         ))}
-      </Grid>
+      </Grid2>
 
-      <Grid container spacing={2} sx={{ mb: 3 }}>
+      <Grid2 container spacing={2} sx={{ mb: 3 }}>
         {/* Task status distribution */}
-        <Grid item xs={12} md={7}>
+        <Grid2 size={{ xs: 12, md: 7 }}>
           <GlassCard sx={{ p: 2.5 }}>
             <Typography variant="body2" fontWeight={600} color="text.primary" sx={{ mb: 2 }}>
               Weekly Task Volume
@@ -169,10 +184,10 @@ export default function DashboardPage() {
               );
             })()}
           </GlassCard>
-        </Grid>
+        </Grid2>
 
         {/* Active agents quick view */}
-        <Grid item xs={12} md={5}>
+        <Grid2 size={{ xs: 12, md: 5 }}>
           <GlassCard sx={{ p: 2.5, height: '100%' }}>
             <Typography variant="body2" fontWeight={600} color="text.primary" sx={{ mb: 1.5 }}>
               Agent Activity
@@ -218,8 +233,8 @@ export default function DashboardPage() {
               ))
             )}
           </GlassCard>
-        </Grid>
-      </Grid>
+        </Grid2>
+      </Grid2>
 
       {/* Recent tasks */}
       <Box sx={{ mb: 1 }}>

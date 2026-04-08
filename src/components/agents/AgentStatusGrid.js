@@ -1,5 +1,5 @@
 'use client';
-import { Box, Grid, Typography, Chip, alpha, Tooltip } from '@mui/material';
+import { Box, Grid2, Typography, Chip, alpha, Tooltip } from '@mui/material';
 import SmartToyRoundedIcon from '@mui/icons-material/SmartToyRounded';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 import { motion } from 'motion/react';
@@ -31,13 +31,13 @@ export default function AgentStatusGrid({ agents, projects = [] }) {
   };
 
   return (
-    <Grid container spacing={1.5}>
+    <Grid2 container spacing={1.5}>
       {agents.map((agent, idx) => {
         const typeColor = TYPE_COLORS[agent.type] ?? '#64748b';
         const statusColor = STATUS_DOT[agent.status] ?? '#475569';
 
         return (
-          <Grid item xs={12} sm={6} md={4} lg={3} key={agent._id}>
+          <Grid2 size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={agent._id}>
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -182,9 +182,9 @@ export default function AgentStatusGrid({ agents, projects = [] }) {
                 </Box>
               </GlassCard>
             </motion.div>
-          </Grid>
+          </Grid2>
         );
       })}
-    </Grid>
+    </Grid2>
   );
 }

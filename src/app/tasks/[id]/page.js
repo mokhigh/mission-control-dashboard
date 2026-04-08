@@ -32,6 +32,7 @@ import {
   fetchProject,
   fetchAgents,
 } from '@/services/api';
+import { useSSE } from '@/hooks/useSSE';
 
 function formatDate(iso) {
   return new Date(iso).toLocaleString('en-US', {
@@ -49,6 +50,18 @@ export default function TaskDetailPage() {
   const [logsByExecution, setLogsByExecution] = useState({});
   const [deployments, setDeployments] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  async function reloadExecutions() {
+    const execs = await fetchExecutionsByTask(id);
+    setExecutions(execs);
+    const logMap = {};
+    await Promise.all(
+      execs.map(async (exec) => {
+        logMap[exec._id] = await fetchLogsByExecution(exec._id);
+      })
+    );
+    setLogsByExecution(logMap);
+  }
 
   useEffect(() => {
     async function load() {
@@ -78,6 +91,32 @@ export default function TaskDetailPage() {
     }
     load();
   }, [id]);
+
+  useEffect(() => {
+    if (!task) return;
+    const isActive = ['running', 'in_progress', 'pending'].includes(task.status);
+    if (!isActive) return;
+    const interval = setInterval(reloadExecutions, 3000);
+    return () => clearInterval(interval);
+  }, [task?.status]);
+
+  useSSE({
+    'task.updated': (updated) => {
+      if (String(updated._id) !== String(id)) return;
+      setTask((prev) => ({ ...prev, ...updated }));
+      reloadExecutions();
+    },
+    'deployment.created': (dep) => {
+      const taskId = typeof dep.taskId === 'object' ? dep.taskId._id : dep.taskId;
+      if (String(taskId) !== String(id)) return;
+      setDeployments((prev) => [...prev, dep]);
+    },
+    'deployment.updated': (dep) => {
+      setDeployments((prev) =>
+        prev.map((d) => (String(d._id) === String(dep._id) ? { ...d, ...dep } : d))
+      );
+    },
+  });
 
   // assignedAgents are populated by the API (objects with name/type)
   const assignedAgents = Array.isArray(task?.assignedAgents) ? task.assignedAgents.filter(Boolean) : [];
@@ -202,7 +241,7 @@ export default function TaskDetailPage() {
             </Grid2>
 
             {/* Right: sidebar metadata */}
-            <Grid2 item xs={12} md={4}>
+            <Grid2 size={{ xs: 12, md: 4 }}>
               <GlassCard sx={{ p: 2, mb: 2 }}>
                 <Typography variant="caption" color="text.secondary" fontWeight={600} textTransform="uppercase" letterSpacing="0.06em" sx={{ display: 'block', mb: 1.5 }}>
                   Details

@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import {
   Box,
-  Grid,
+  Grid2,
   Typography,
   Chip,
   alpha,
@@ -36,11 +36,11 @@ export default function ProjectsPage() {
 
   return (
     <AppShell title="Projects" subtitle={`${projects.length} projects`}>
-      <Grid container spacing={2}>
+      <Grid2 container spacing={2}>
         {projects.map((project, idx) => {
           const accent = ACCENT_COLORS[idx % ACCENT_COLORS.length];
           return (
-            <Grid item xs={12} md={6} lg={4} key={project._id}>
+            <Grid2 size={{ xs: 12, md: 6, lg: 4 }} key={project._id}>
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -221,10 +221,10 @@ export default function ProjectsPage() {
                   </Box>
                 </GlassCard>
               </motion.div>
-            </Grid>
+            </Grid2>
           );
         })}
-      </Grid>
+      </Grid2>
     </AppShell>
   );
 }

@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import {
   Box,
-  Grid,
+  Grid2,
   Typography,
   Chip,
   Tabs,
@@ -86,36 +86,36 @@ export default function ProjectDetailPage() {
       {project && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
           {/* Metrics */}
-          <Grid container spacing={1.5} sx={{ mb: 3 }}>
-            <Grid item xs={6} sm={4}>
+          <Grid2 container spacing={1.5} sx={{ mb: 3 }}>
+            <Grid2 size={{ xs: 6, sm: 4 }}>
               <MetricCard
                 label="Tasks Completed"
                 value={metrics?.tasksCompleted ?? '—'}
                 icon={<AssignmentRoundedIcon sx={{ fontSize: 18 }} />}
                 color={accent}
               />
-            </Grid>
-            <Grid item xs={6} sm={4}>
+            </Grid2>
+            <Grid2 size={{ xs: 6, sm: 4 }}>
               <MetricCard
                 label="Success Rate"
                 value={metrics ? `${metrics.successRate}%` : '—'}
                 icon={<CheckCircleOutlineRoundedIcon sx={{ fontSize: 18 }} />}
                 color="#10b981"
               />
-            </Grid>
-            <Grid item xs={6} sm={4}>
+            </Grid2>
+            <Grid2 size={{ xs: 6, sm: 4 }}>
               <MetricCard
                 label="Avg Exec Time"
                 value={metrics ? `${metrics.avgExecutionTime}s` : '—'}
                 icon={<SpeedRoundedIcon sx={{ fontSize: 18 }} />}
                 color="#f59e0b"
               />
-            </Grid>
-          </Grid>
+            </Grid2>
+          </Grid2>
 
           {/* Charts */}
-          <Grid container spacing={2} sx={{ mb: 3 }}>
-            <Grid item xs={12} md={7}>
+          <Grid2 container spacing={2} sx={{ mb: 3 }}>
+            <Grid2 size={{ xs: 12, md: 7 }}>
               <GlassCard sx={{ p: 2.5 }}>
                 <Typography variant="body2" fontWeight={600} color="text.primary" sx={{ mb: 1.5 }}>
                   Weekly Tasks
@@ -132,8 +132,8 @@ export default function ProjectDetailPage() {
                   }}
                 />
               </GlassCard>
-            </Grid>
-            <Grid item xs={12} md={5}>
+            </Grid2>
+            <Grid2 size={{ xs: 12, md: 5 }}>
               <GlassCard sx={{ p: 2.5 }}>
                 <Typography variant="body2" fontWeight={600} color="text.primary" sx={{ mb: 1.5 }}>
                   Agent Usage
@@ -157,12 +157,12 @@ export default function ProjectDetailPage() {
                   />
                 )}
               </GlassCard>
-            </Grid>
-          </Grid>
+            </Grid2>
+          </Grid2>
 
           {/* Repos & config */}
-          <Grid container spacing={2} sx={{ mb: 3 }}>
-            <Grid item xs={12} md={6}>
+          <Grid2 container spacing={2} sx={{ mb: 3 }}>
+            <Grid2 size={{ xs: 12, md: 6 }}>
               <GlassCard sx={{ p: 2.5 }}>
                 <Typography variant="body2" fontWeight={600} color="text.primary" sx={{ mb: 1.5 }}>
                   Repositories
@@ -204,8 +204,8 @@ export default function ProjectDetailPage() {
                   </Box>
                 ))}
               </GlassCard>
-            </Grid>
-            <Grid item xs={12} md={6}>
+            </Grid2>
+            <Grid2 size={{ xs: 12, md: 6 }}>
               <GlassCard sx={{ p: 2.5 }}>
                 <Typography variant="body2" fontWeight={600} color="text.primary" sx={{ mb: 1.5 }}>
                   Environments
@@ -251,8 +251,8 @@ export default function ProjectDetailPage() {
                   );
                 })}
               </GlassCard>
-            </Grid>
-          </Grid>
+            </Grid2>
+          </Grid2>
 
           {/* Tabs: Tasks / Agents */}
           <Box>
